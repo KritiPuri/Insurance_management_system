@@ -1,0 +1,47 @@
+@model InsuranceManagementSystem.ViewModels.ContactUsViewModel
+@{
+    ViewData["Title"] = "Contact Us";
+}
+
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow border-0 rounded-3">
+                <div class="card-header bg-dark text-white text-center py-4">
+                    <h4 class="mb-0 text-uppercase tracking-wider">Send Us Your Feedback</h4>
+                </div>
+                <div class="card-body p-4">
+                    <form asp-action="ContactUs" method="post" autocomplete="off">
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                        <div class="mb-3">
+                            <label asp-for="Name" class="form-label fw-semibold text-secondary">Name</label>
+                            <input asp-for="Name" class="form-control py-2" placeholder="Your Name" />
+                            <span asp-validation-for="Name" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Email" class="form-label fw-semibold text-secondary">Email Address</label>
+                            <input asp-for="Email" class="form-control py-2" placeholder="name@example.com" />
+                            <span asp-validation-for="Email" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-4">
+                            <label asp-for="Message" class="form-label fw-semibold text-secondary">Message</label>
+                            <textarea asp-for="Message" class="form-control" rows="5" placeholder="Write your message here..."></textarea>
+                            <span asp-validation-for="Message" class="text-danger small"></span>
+                        </div>
+
+                        <button type="submit" class="btn btn-dark btn-lg w-100 rounded-pill py-2 shadow-sm">
+                            <i class="fa fa-paper-plane me-2"></i>Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

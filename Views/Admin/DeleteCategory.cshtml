@@ -1,0 +1,58 @@
+@model IEnumerable<InsuranceManagementSystem.Models.Category>
+@{
+    Layout = "_LayoutAdmin";
+    ViewData["Title"] = "Delete Category";
+    int serialNo = 1;
+}
+
+<div class="row">
+    <div class="col-md-12 mb-4">
+        <h3 class="fw-bold text-dark mb-1">Remove Policy Category</h3>
+        <p class="text-danger"><i class="fa fa-exclamation-triangle me-1"></i> Warning: Deleting a category will also delete all policies linked to it.</p>
+    </div>
+</div>
+
+<div class="card border-0 rounded-3 shadow-sm">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-dark">
+                    <tr>
+                        <th class="ps-4">No.</th>
+                        <th>Category Name</th>
+                        <th>Creation Date</th>
+                        <th class="text-center pe-4">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (!Model.Any())
+                    {
+                        <tr>
+                            <td colspan="4" class="text-center py-4 text-muted">No categories exist to delete.</td>
+                        </tr>
+                    }
+                    else
+                    {
+                        @foreach (var category in Model)
+                        {
+                            <tr>
+                                <td class="ps-4 fw-semibold text-muted">@serialNo</td>
+                                <td class="fw-bold text-secondary">@category.CategoryName</td>
+                                <td class="text-muted small">@category.CreationDate.ToString("dd MMM yyyy")</td>
+                                <td class="text-center pe-4">
+                                    <form asp-action="DeleteCategoryConfirm" asp-route-id="@category.Id" method="post" 
+                                          onsubmit="return confirm('Are you sure you want to delete the category \'@category.CategoryName\'? All associated policies will be lost.');">
+                                        <button type="submit" class="btn btn-danger btn-sm rounded-pill px-3 py-1 fw-semibold shadow-sm">
+                                            <i class="fa fa-trash me-1"></i>Delete
+                                        </button>
+                                    </form>
+                                </td>
+                            </tr>
+                            serialNo++;
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

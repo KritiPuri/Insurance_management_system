@@ -1,0 +1,182 @@
+@using Microsoft.AspNetCore.Identity
+@using InsuranceManagementSystem.Models
+@inject SignInManager<ApplicationUser> SignInManager
+@inject UserManager<ApplicationUser> UserManager
+
+<!DOCTYPE html>
+<html lang="en" class="h-100">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Admin Panel</title>
+    <!-- Bootstrap 5 CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" />
+    <!-- Font Awesome 4.7.0 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" />
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Custom site stylesheet -->
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f4f6f9;
+            overflow-x: hidden;
+        }
+        .wrapper {
+            display: flex;
+            width: 100%;
+            align-items: stretch;
+        }
+        #sidebar {
+            min-width: 260px;
+            max-width: 260px;
+            background: #212529;
+            color: #fff;
+            transition: all 0.3s;
+            min-height: 100vh;
+            z-index: 1000;
+        }
+        #sidebar .sidebar-header {
+            padding: 20px;
+            background: #1a1d20;
+            border-bottom: 1px solid #2c3034;
+        }
+        #sidebar .profile-section {
+            padding: 25px 20px;
+            text-align: center;
+            border-bottom: 1px solid #2c3034;
+        }
+        #sidebar .profile-section img {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            border: 3px solid #343a40;
+            object-fit: cover;
+            margin-bottom: 10px;
+        }
+        #sidebar ul.components {
+            padding: 20px 0;
+        }
+        #sidebar ul li a {
+            padding: 12px 20px;
+            font-size: 0.95rem;
+            display: block;
+            color: #c2c7d0;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+        #sidebar ul li a:hover {
+            color: #fff;
+            background: #343a40;
+            border-left: 4px solid #fff;
+        }
+        #sidebar ul li.active > a {
+            color: #fff;
+            background: #343a40;
+            border-left: 4px solid #0d6efd;
+        }
+        #sidebar ul li a i {
+            margin-right: 12px;
+            width: 20px;
+            text-align: center;
+        }
+        #content {
+            width: 100%;
+            padding: 20px;
+            min-height: 100vh;
+            transition: all 0.3s;
+        }
+        .navbar-custom {
+            background-color: #ffffff;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+        }
+        @@media (max-width: 768px) {
+            .wrapper {
+                flex-direction: column;
+            }
+            #sidebar {
+                min-height: auto;
+                min-width: 100%;
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body class="h-100">
+    <div class="wrapper">
+        <!-- Sidebar -->
+        <nav id="sidebar">
+            <div class="sidebar-header text-center">
+                <h5 class="mb-0 text-uppercase tracking-wider fw-bold text-white">Admin Dashboard</h5>
+            </div>
+
+            <div class="profile-section">
+                <img src="/image/admin.png" alt="Admin Profile" />
+                <h6 class="mb-1 text-white fw-bold">Admin User</h6>
+                <span class="badge bg-danger text-uppercase px-3 py-1 text-xs">Administrator</span>
+            </div>
+
+            <ul class="list-unstyled components">
+                <li class="@(ViewContext.RouteData.Values["action"]?.ToString() == "Dashboard" ? "active" : "")">
+                    <a asp-controller="Admin" asp-action="Dashboard">
+                        <i class="fa fa-tachometer"></i><span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="@(ViewContext.RouteData.Values["action"]?.ToString() == "Customers" || ViewContext.RouteData.Values["action"]?.ToString() == "UpdateCustomer" ? "active" : "")">
+                    <a asp-controller="Admin" asp-action="Customers">
+                        <i class="fa fa-users"></i><span>Customer</span>
+                    </a>
+                </li>
+                <li class="@(ViewContext.RouteData.Values["action"]?.ToString() == "Categories" || ViewContext.RouteData.Values["action"]?.ToString() == "ViewCategories" || ViewContext.RouteData.Values["action"]?.ToString() == "AddCategory" || ViewContext.RouteData.Values["action"]?.ToString() == "UpdateCategory" || ViewContext.RouteData.Values["action"]?.ToString() == "DeleteCategory" ? "active" : "")">
+                    <a asp-controller="Admin" asp-action="Categories">
+                        <i class="fa fa-list-alt"></i><span>Category</span>
+                    </a>
+                </li>
+                <li class="@(ViewContext.RouteData.Values["action"]?.ToString() == "Policies" || ViewContext.RouteData.Values["action"]?.ToString() == "ViewPolicies" || ViewContext.RouteData.Values["action"]?.ToString() == "AddPolicy" || ViewContext.RouteData.Values["action"]?.ToString() == "UpdatePolicy" || ViewContext.RouteData.Values["action"]?.ToString() == "DeletePolicy" || ViewContext.RouteData.Values["action"]?.ToString() == "PolicyHolders" ? "active" : "")">
+                    <a asp-controller="Admin" asp-action="Policies">
+                        <i class="fa fa-file-text-o"></i><span>Policy</span>
+                    </a>
+                </li>
+                <li class="@(ViewContext.RouteData.Values["action"]?.ToString() == "Questions" || ViewContext.RouteData.Values["action"]?.ToString() == "UpdateQuestion" ? "active" : "")">
+                    <a asp-controller="Admin" asp-action="Questions">
+                        <i class="fa fa-question-circle"></i><span>Questions</span>
+                    </a>
+                </li>
+                <li>
+                    <form asp-controller="Account" asp-action="Logout" method="post" id="logoutForm" class="d-inline">
+                        <button type="submit" class="btn btn-link text-start w-100 text-decoration-none py-2 px-3 text-muted" style="border: none; padding-left: 20px;">
+                            <i class="fa fa-sign-out me-2 text-center" style="width: 20px;"></i><span>Sign Out</span>
+                        </button>
+                    </form>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Page Content -->
+        <div id="content" class="d-flex flex-column h-100">
+            <!-- Top Nav -->
+            <nav class="navbar navbar-expand-lg navbar-custom rounded mb-4 py-3 px-4 bg-white d-flex justify-content-between align-items-center">
+                <span class="navbar-text fw-semibold text-dark">
+                    <i class="fa fa-calendar-check-o me-2 text-muted"></i>Today: @DateTime.UtcNow.ToString("dd MMM yyyy")
+                </span>
+                <div>
+                    <a asp-controller="Home" asp-action="Index" class="btn btn-outline-dark btn-sm rounded-pill px-3">
+                        <i class="fa fa-home me-1"></i>Main Site
+                    </a>
+                </div>
+            </nav>
+
+            <!-- Main Render Area -->
+            <div class="container-fluid flex-grow-1">
+                @RenderBody()
+            </div>
+        </div>
+    </div>
+
+    <!-- jQuery and Bootstrap 5 JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

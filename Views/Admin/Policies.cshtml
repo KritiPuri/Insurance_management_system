@@ -1,0 +1,153 @@
+@{
+    Layout = "_LayoutAdmin";
+    ViewData["Title"] = "Policy Dashboard";
+    int totalPolicyHolder = ViewBag.TotalPolicyHolder;
+    int approvedPolicyHolder = ViewBag.ApprovedPolicyHolder;
+    int disapprovedPolicyHolder = ViewBag.DisapprovedPolicyHolder;
+    int waitingPolicyHolder = ViewBag.WaitingPolicyHolder;
+}
+
+<div class="row">
+    <div class="col-md-12 mb-4">
+        <h3 class="fw-bold text-dark mb-1">Manage Insurance Policies</h3>
+        <p class="text-muted">Create products, track holder statistics, and approve customer policy applications.</p>
+    </div>
+</div>
+
+<div class="row g-4 mb-5">
+    <!-- View Policies -->
+    <div class="col-md-6 col-xl-3">
+        <div class="card border-0 rounded-3 shadow-sm h-100 bg-gradient text-white" style="background: linear-gradient(135deg, #3f2b96, #a8c0ff);">
+            <div class="card-body p-4 text-center">
+                <div class="mb-3">
+                    <i class="fa fa-eye fs-1 opacity-75"></i>
+                </div>
+                <h5 class="fw-bold text-uppercase mb-3">View Policies</h5>
+                <a asp-action="ViewPolicies" class="btn btn-light rounded-pill px-4 btn-sm fw-semibold shadow-sm">Explore</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Policy -->
+    <div class="col-md-6 col-xl-3">
+        <div class="card border-0 rounded-3 shadow-sm h-100 bg-gradient text-white" style="background: linear-gradient(135deg, #11998e, #38ef7d);">
+            <div class="card-body p-4 text-center">
+                <div class="mb-3">
+                    <i class="fa fa-plus fs-1 opacity-75"></i>
+                </div>
+                <h5 class="fw-bold text-uppercase mb-3">Add Policy</h5>
+                <a asp-action="AddPolicy" class="btn btn-light rounded-pill px-4 btn-sm fw-semibold shadow-sm">Create</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Update Policy -->
+    <div class="col-md-6 col-xl-3">
+        <div class="card border-0 rounded-3 shadow-sm h-100 bg-gradient text-white" style="background: linear-gradient(135deg, #f2994a, #f2c94c);">
+            <div class="card-body p-4 text-center">
+                <div class="mb-3">
+                    <i class="fa fa-edit fs-1 opacity-75"></i>
+                </div>
+                <h5 class="fw-bold text-uppercase mb-3">Update Policy</h5>
+                <a asp-action="ViewPolicies" class="btn btn-light rounded-pill px-4 btn-sm fw-semibold shadow-sm">Modify</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Policy -->
+    <div class="col-md-6 col-xl-3">
+        <div class="card border-0 rounded-3 shadow-sm h-100 bg-gradient text-white" style="background: linear-gradient(135deg, #eb5757, #000000);">
+            <div class="card-body p-4 text-center">
+                <div class="mb-3">
+                    <i class="fa fa-trash fs-1 opacity-75"></i>
+                </div>
+                <h5 class="fw-bold text-uppercase mb-3">Delete Policy</h5>
+                <a asp-action="DeletePolicy" class="btn btn-light rounded-pill px-4 btn-sm fw-semibold shadow-sm">Remove</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-12 mb-4">
+        <h4 class="fw-bold text-dark mb-1">Policy Holder Statistics</h4>
+    </div>
+</div>
+
+<div class="row g-4">
+    <!-- Applied Policy Holders -->
+    <div class="col-xl-3 col-md-6">
+        <div class="card border-0 rounded-3 shadow-sm bg-white p-3">
+            <div class="d-flex align-items-center">
+                <div class="bg-primary bg-opacity-10 text-primary p-3 rounded-circle me-3">
+                    <i class="fa fa-users fs-3"></i>
+                </div>
+                <div>
+                    <h6 class="text-uppercase tracking-wider text-muted mb-1 small fw-bold">Applied Holders</h6>
+                    <h3 class="fw-bold mb-0">@totalPolicyHolder</h3>
+                </div>
+            </div>
+            <hr class="text-muted">
+            <div class="text-center">
+                <a asp-action="PolicyHolders" class="text-primary text-decoration-none fw-semibold small">View Holders List</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Approved Policy Holders -->
+    <div class="col-xl-3 col-md-6">
+        <div class="card border-0 rounded-3 shadow-sm bg-white p-3">
+            <div class="d-flex align-items-center">
+                <div class="bg-success bg-opacity-10 text-success p-3 rounded-circle me-3">
+                    <i class="fa fa-user-check fs-3"></i>
+                </div>
+                <div>
+                    <h6 class="text-uppercase tracking-wider text-muted mb-1 small fw-bold">Approved</h6>
+                    <h3 class="fw-bold mb-0 text-success">@approvedPolicyHolder</h3>
+                </div>
+            </div>
+            <hr class="text-muted">
+            <div class="text-center">
+                <a asp-action="PolicyHolders" asp-route-status="Approved" class="text-success text-decoration-none fw-semibold small">View Approved</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Disapproved Policy Holders -->
+    <div class="col-xl-3 col-md-6">
+        <div class="card border-0 rounded-3 shadow-sm bg-white p-3">
+            <div class="d-flex align-items-center">
+                <div class="bg-danger bg-opacity-10 text-danger p-3 rounded-circle me-3">
+                    <i class="fa fa-user-times fs-3"></i>
+                </div>
+                <div>
+                    <h6 class="text-uppercase tracking-wider text-muted mb-1 small fw-bold">Disapproved</h6>
+                    <h3 class="fw-bold mb-0 text-danger">@disapprovedPolicyHolder</h3>
+                </div>
+            </div>
+            <hr class="text-muted">
+            <div class="text-center">
+                <a asp-action="PolicyHolders" asp-route-status="Disapproved" class="text-danger text-decoration-none fw-semibold small">View Disapproved</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Policy Holders Waiting Approval -->
+    <div class="col-xl-3 col-md-6">
+        <div class="card border-0 rounded-3 shadow-sm bg-white p-3">
+            <div class="d-flex align-items-center">
+                <div class="bg-warning bg-opacity-10 text-warning p-3 rounded-circle me-3">
+                    <i class="fa fa-user-clock fs-3"></i>
+                </div>
+                <div>
+                    <h6 class="text-uppercase tracking-wider text-muted mb-1 small fw-bold">Waiting Approval</h6>
+                    <h3 class="fw-bold mb-0 text-warning">@waitingPolicyHolder</h3>
+                </div>
+            </div>
+            <hr class="text-muted">
+            <div class="text-center">
+                <a asp-action="PolicyHolders" asp-route-status="Pending" class="text-warning text-decoration-none fw-semibold small">View Pending</a>
+            </div>
+        </div>
+    </div>
+</div>

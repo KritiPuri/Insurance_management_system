@@ -1,0 +1,72 @@
+@model IEnumerable<InsuranceManagementSystem.Models.PolicyRecord>
+@{
+    Layout = "_LayoutCustomer";
+    ViewData["Title"] = "Policy Application History";
+    int serialNo = 1;
+}
+
+<div class="row">
+    <div class="col-md-12 mb-4">
+        <h3 class="fw-bold text-dark mb-1">My Application History</h3>
+        <p class="text-muted">Track the approval status of your submitted policy applications.</p>
+    </div>
+</div>
+
+<div class="card border-0 rounded-3 shadow-sm">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-dark">
+                    <tr>
+                        <th class="ps-4">No.</th>
+                        <th>Policy Name</th>
+                        <th>Category</th>
+                        <th>Premium</th>
+                        <th>Sum Assurance</th>
+                        <th>Applied Date</th>
+                        <th class="text-center pe-4">Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (!Model.Any())
+                    {
+                        <tr>
+                            <td colspan="7" class="text-center py-4 text-muted">You have not applied for any policies yet.</td>
+                        </tr>
+                    }
+                    else
+                    {
+                        @foreach (var record in Model)
+                        {
+                            <tr>
+                                <td class="ps-4 fw-semibold text-muted">@serialNo</td>
+                                <td class="fw-bold text-secondary">@record.Policy?.PolicyName</td>
+                                <td>
+                                    <span class="badge bg-light text-dark border px-3 py-1">@record.Policy?.Category?.CategoryName</span>
+                                </td>
+                                <td class="fw-semibold text-dark">$@record.Policy?.Premium.ToString("N0")</td>
+                                <td class="fw-semibold text-secondary">$@record.Policy?.SumAssurance.ToString("N0")</td>
+                                <td class="text-muted small">@record.CreationDate.ToString("dd MMM yyyy")</td>
+                                <td class="text-center pe-4">
+                                    @if (record.Status == "Approved")
+                                    {
+                                        <span class="badge bg-success rounded-pill px-3 py-1 fw-bold"><i class="fa fa-check-circle me-1"></i>Approved</span>
+                                    }
+                                    else if (record.Status == "Disapproved")
+                                    {
+                                        <span class="badge bg-danger rounded-pill px-3 py-1 fw-bold"><i class="fa fa-times-circle me-1"></i>Disapproved</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-warning text-dark rounded-pill px-3 py-1 fw-bold"><i class="fa fa-clock-o me-1"></i>Pending</span>
+                                    }
+                                </td>
+                            </tr>
+                            serialNo++;
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

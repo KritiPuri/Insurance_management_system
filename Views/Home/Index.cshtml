@@ -1,0 +1,41 @@
+@{
+    ViewData["Title"] = "Welcome";
+}
+
+<!-- Hero Jumbotron Section -->
+<div class="p-5 mb-4 bg-dark rounded-3 text-center position-relative overflow-hidden shadow-sm" 
+     style="background-image: linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)), url('/image/homepage.jpg'); background-size: cover; background-position: center; min-height: 480px; display: flex; align-items: center;">
+    <div class="container py-5 text-white">
+        <h1 class="display-3 fw-bold text-uppercase tracking-wide mb-3">Secure Your Future Today</h1>
+        <p class="col-lg-8 mx-auto fs-5 mb-4 opacity-75">
+            Safeguard your family's health, assets, and life goals with a comprehensive suite of customized insurance products. We make protection simple, digital, and transparent.
+        </p>
+        <div class="d-grid gap-2 d-sm-flex justify-content-sm-center">
+            <a asp-controller="Account" asp-action="Register" class="btn btn-light btn-lg px-4 gap-3 rounded-pill fw-semibold shadow">
+                <i class="fa fa-user-plus me-2"></i>Register Account
+            </a>
+            <a asp-controller="Account" asp-action="Login" class="btn btn-outline-light btn-lg px-4 rounded-pill">
+                <i class="fa fa-sign-in me-2"></i>Portal Login
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- Quote Section -->
+<div class="container my-5 py-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8 text-center bg-white p-5 rounded-4 shadow-sm border border-light">
+            <div class="mb-3 text-muted">
+                <i class="fa fa-quote-left fs-1"></i>
+            </div>
+            <blockquote class="blockquote mb-3">
+                <p class="fs-4 italic text-dark fw-normal">
+                    “Whole life does two things for you: Protects your family and allows you to save for your future.”
+                </p>
+            </blockquote>
+            <figcaption class="blockquote-footer text-uppercase tracking-wider text-muted fw-bold">
+                Dinara
+            </figcaption>
+        </div>
+    </div>
+</div>

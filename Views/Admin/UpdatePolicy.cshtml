@@ -1,0 +1,80 @@
+@model InsuranceManagementSystem.ViewModels.PolicyViewModel
+@{
+    Layout = "_LayoutAdmin";
+    ViewData["Title"] = "Update Policy";
+    int policyId = ViewBag.PolicyId;
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-8 mb-4">
+        <h3 class="fw-bold text-dark mb-1">Modify Policy Details</h3>
+        <p class="text-muted">Update categories, rates, terms, or labels for this insurance policy product.</p>
+    </div>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card border-0 rounded-3 shadow-sm">
+            <div class="card-header bg-dark text-white py-3">
+                <h5 class="mb-0 fw-bold"><i class="fa fa-edit me-2"></i>Modify Policy (ID: @policyId)</h5>
+            </div>
+            <div class="card-body p-4">
+                <form asp-action="UpdatePolicy" asp-route-id="@policyId" method="post" autocomplete="off">
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                    <!-- Category Selection -->
+                    <div class="mb-3">
+                        <label asp-for="CategoryId" class="form-label fw-semibold text-secondary">Policy Category</label>
+                        <select asp-for="CategoryId" class="form-select py-2" asp-items="ViewBag.Categories">
+                            <option value="">-- Choose Category --</option>
+                        </select>
+                        <span asp-validation-for="CategoryId" class="text-danger small"></span>
+                    </div>
+
+                    <!-- Policy Name -->
+                    <div class="mb-3">
+                        <label asp-for="PolicyName" class="form-label fw-semibold text-secondary">Policy Name</label>
+                        <input asp-for="PolicyName" class="form-control py-2" placeholder="Policy Name" />
+                        <span asp-validation-for="PolicyName" class="text-danger small"></span>
+                    </div>
+
+                    <div class="row">
+                        <!-- Sum Assurance -->
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="SumAssurance" class="form-label fw-semibold text-secondary">Sum Assurance ($)</label>
+                            <input asp-for="SumAssurance" type="number" class="form-control py-2" placeholder="Sum Assurance" />
+                            <span asp-validation-for="SumAssurance" class="text-danger small"></span>
+                        </div>
+
+                        <!-- Premium -->
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="Premium" class="form-label fw-semibold text-secondary">Premium Amount ($)</label>
+                            <input asp-for="Premium" type="number" class="form-control py-2" placeholder="Premium" />
+                            <span asp-validation-for="Premium" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <!-- Tenure -->
+                    <div class="mb-4">
+                        <label asp-for="Tenure" class="form-label fw-semibold text-secondary">Tenure Length (Years)</label>
+                        <input asp-for="Tenure" type="number" class="form-control py-2" placeholder="Tenure" />
+                        <span asp-validation-for="Tenure" class="text-danger small"></span>
+                    </div>
+
+                    <div class="d-flex justify-content-end gap-2">
+                        <a asp-action="ViewPolicies" class="btn btn-outline-dark rounded-pill px-4">
+                            Cancel
+                        </a>
+                        <button type="submit" class="btn btn-primary rounded-pill px-4 shadow-sm">
+                            <i class="fa fa-refresh me-1"></i>Update Policy
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

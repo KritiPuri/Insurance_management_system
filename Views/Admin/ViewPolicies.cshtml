@@ -1,0 +1,70 @@
+@model IEnumerable<InsuranceManagementSystem.Models.Policy>
+@{
+    Layout = "_LayoutAdmin";
+    ViewData["Title"] = "View Policies";
+    int serialNo = 1;
+}
+
+<div class="row">
+    <div class="col-md-12 mb-4 d-flex justify-content-between align-items-center">
+        <div>
+            <h3 class="fw-bold text-dark mb-1">Policies List</h3>
+            <p class="text-muted">Review all active insurance products defined in the system.</p>
+        </div>
+        <a asp-action="AddPolicy" class="btn btn-dark rounded-pill px-4 fw-semibold shadow-sm">
+            <i class="fa fa-plus me-1"></i>Add Policy
+        </a>
+    </div>
+</div>
+
+<div class="card border-0 rounded-3 shadow-sm">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-dark">
+                    <tr>
+                        <th class="ps-4">No.</th>
+                        <th>Policy Name</th>
+                        <th>Category</th>
+                        <th>Sum Assurance</th>
+                        <th>Premium</th>
+                        <th>Tenure</th>
+                        <th>Creation Date</th>
+                        <th class="text-center pe-4">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (!Model.Any())
+                    {
+                        <tr>
+                            <td colspan="8" class="text-center py-4 text-muted">No policies have been created yet.</td>
+                        </tr>
+                    }
+                    else
+                    {
+                        @foreach (var policy in Model)
+                        {
+                            <tr>
+                                <td class="ps-4 fw-semibold text-muted">@serialNo</td>
+                                <td class="fw-bold text-secondary">@policy.PolicyName</td>
+                                <td>
+                                    <span class="badge bg-light text-dark border text-uppercase px-3 py-1">@policy.Category?.CategoryName</span>
+                                </td>
+                                <td class="fw-semibold text-dark">$@policy.SumAssurance.ToString("N0")</td>
+                                <td class="text-success fw-semibold">$@policy.Premium.ToString("N0")</td>
+                                <td>@policy.Tenure Years</td>
+                                <td class="text-muted small">@policy.CreationDate.ToString("dd MMM yyyy")</td>
+                                <td class="text-center pe-4">
+                                    <a asp-action="UpdatePolicy" asp-route-id="@policy.Id" class="btn btn-outline-dark btn-sm rounded-pill px-3 py-1 fw-semibold shadow-sm">
+                                        <i class="fa fa-edit me-1"></i>Modify
+                                    </a>
+                                </td>
+                            </tr>
+                            serialNo++;
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

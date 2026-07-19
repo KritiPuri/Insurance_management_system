@@ -1,0 +1,68 @@
+@model IEnumerable<InsuranceManagementSystem.Models.Policy>
+@{
+    Layout = "_LayoutCustomer";
+    ViewData["Title"] = "Available Policies";
+    int serialNo = 1;
+}
+
+<div class="row">
+    <div class="col-md-12 mb-4">
+        <h3 class="fw-bold text-dark mb-1">Available Policies</h3>
+        <p class="text-muted">Explore policy options and apply for coverage with a single click.</p>
+    </div>
+</div>
+
+<div class="card border-0 rounded-3 shadow-sm">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-dark">
+                    <tr>
+                        <th class="ps-4">No.</th>
+                        <th>Policy Name</th>
+                        <th>Category</th>
+                        <th>Sum Assurance</th>
+                        <th>Premium</th>
+                        <th>Tenure</th>
+                        <th>Creation Date</th>
+                        <th class="text-center pe-4">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (!Model.Any())
+                    {
+                        <tr>
+                            <td colspan="8" class="text-center py-4 text-muted">No policies are currently available. Check back soon.</td>
+                        </tr>
+                    }
+                    else
+                    {
+                        @foreach (var policy in Model)
+                        {
+                            <tr>
+                                <td class="ps-4 fw-semibold text-muted">@serialNo</td>
+                                <td class="fw-bold text-secondary">@policy.PolicyName</td>
+                                <td>
+                                    <span class="badge bg-secondary text-uppercase px-3 py-1">@policy.Category?.CategoryName</span>
+                                </td>
+                                <td class="fw-semibold text-dark">$@policy.SumAssurance.ToString("N0")</td>
+                                <td class="text-success fw-semibold">$@policy.Premium.ToString("N0")</td>
+                                <td>@policy.Tenure Years</td>
+                                <td class="text-muted small">@policy.CreationDate.ToString("dd MMM yyyy")</td>
+                                <td class="text-center pe-4">
+                                    <form asp-action="Apply" method="post" class="d-inline">
+                                        <input type="hidden" name="id" value="@policy.Id" />
+                                        <button type="submit" class="btn btn-outline-primary btn-sm rounded-pill px-3 py-1 fw-semibold shadow-sm">
+                                            <i class="fa fa-pencil me-1"></i>Apply
+                                        </button>
+                                    </form>
+                                </td>
+                            </tr>
+                            serialNo++;
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

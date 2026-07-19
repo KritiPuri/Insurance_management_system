@@ -1,0 +1,54 @@
+@model InsuranceManagementSystem.ViewModels.AdminUpdateQuestionViewModel
+@{
+    Layout = "_LayoutAdmin";
+    ViewData["Title"] = "Answer Support Ticket";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-8 mb-4">
+        <h3 class="fw-bold text-dark mb-1">Answer Support Ticket</h3>
+        <p class="text-muted">Review the problem description submitted by the customer and write your response below.</p>
+    </div>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card border-0 rounded-3 shadow-sm mb-5">
+            <div class="card-header bg-dark text-white py-3">
+                <h5 class="mb-0 fw-bold"><i class="fa fa-reply me-2"></i>Respond to Ticket (ID: @Model.Id)</h5>
+            </div>
+            <div class="card-body p-4">
+                <!-- Read-Only Description Card -->
+                <div class="p-3 bg-light rounded border border-light mb-4 text-dark">
+                    <h6 class="fw-bold text-secondary text-uppercase tracking-wide mb-2"><i class="fa fa-question-circle me-1"></i>Problem Description</h6>
+                    <p class="mb-0 fs-5">@Model.Description</p>
+                </div>
+
+                <form asp-action="UpdateQuestion" asp-route-id="@Model.Id" method="post" autocomplete="off">
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+                    <input type="hidden" asp-for="Id" />
+
+                    <!-- Admin Response Comment -->
+                    <div class="mb-4">
+                        <label asp-for="AdminComment" class="form-label fw-semibold text-secondary">Your Response</label>
+                        <textarea asp-for="AdminComment" class="form-control" rows="5" placeholder="Write your response comment here..."></textarea>
+                        <span asp-validation-for="AdminComment" class="text-danger small"></span>
+                    </div>
+
+                    <div class="d-flex justify-content-end gap-2">
+                        <a asp-action="Questions" class="btn btn-outline-dark rounded-pill px-4">
+                            Cancel
+                        </a>
+                        <button type="submit" class="btn btn-primary rounded-pill px-4 shadow-sm">
+                            <i class="fa fa-reply me-1"></i>Post Response
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

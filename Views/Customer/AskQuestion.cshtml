@@ -1,0 +1,46 @@
+@model InsuranceManagementSystem.ViewModels.QuestionViewModel
+@{
+    Layout = "_LayoutCustomer";
+    ViewData["Title"] = "Ask Question";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-8 mb-4">
+        <h3 class="fw-bold text-dark mb-1">Ask a Question</h3>
+        <p class="text-muted">Need help or have questions about a policy? Send us your query below.</p>
+    </div>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card border-0 rounded-3 shadow-sm">
+            <div class="card-header bg-dark text-white py-3">
+                <h5 class="mb-0 fw-bold"><i class="fa fa-question-circle me-2"></i>New Support Ticket</h5>
+            </div>
+            <div class="card-body p-4">
+                <form asp-action="AskQuestion" method="post">
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                    <div class="mb-4">
+                        <label asp-for="Description" class="form-label fw-semibold text-secondary">Describe Your Problem</label>
+                        <textarea asp-for="Description" class="form-control" rows="6" placeholder="Describe your question, issues or requirements here in detail..."></textarea>
+                        <span asp-validation-for="Description" class="text-danger small"></span>
+                    </div>
+
+                    <div class="d-flex justify-content-end gap-2">
+                        <a asp-action="QuestionHistory" class="btn btn-outline-dark rounded-pill px-4">
+                            <i class="fa fa-history me-1"></i>View History
+                        </a>
+                        <button type="submit" class="btn btn-primary rounded-pill px-4 shadow-sm">
+                            <i class="fa fa-paper-plane me-1"></i>Submit Query
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
